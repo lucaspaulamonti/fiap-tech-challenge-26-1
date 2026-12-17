@@ -1,4 +1,4 @@
-package com.fiap.user_management.business.exceptions;
+package com.fiap.user_management.application.exceptions;
 
 public class EmailAlreadyExistsException extends RuntimeException {
     public EmailAlreadyExistsException(String email) {

@@ -1,10 +1,10 @@
-package com.fiap.user_management.business.services;
+package com.fiap.user_management.application.services;
 
-import com.fiap.user_management.business.dtos.UserRequestDTO;
-import com.fiap.user_management.business.dtos.UserResponseDTO;
-import com.fiap.user_management.business.exceptions.EmailAlreadyExistsException;
-import com.fiap.user_management.business.exceptions.UserNotFoundException;
-import com.fiap.user_management.business.mappers.UserMapper;
+import com.fiap.user_management.application.dtos.UserRequestDTO;
+import com.fiap.user_management.application.dtos.UserResponseDTO;
+import com.fiap.user_management.application.exceptions.EmailAlreadyExistsException;
+import com.fiap.user_management.application.exceptions.UserNotFoundException;
+import com.fiap.user_management.application.mappers.UserMapper;
 import com.fiap.user_management.infrastructure.repositories.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;

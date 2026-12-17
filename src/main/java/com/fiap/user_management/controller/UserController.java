@@ -1,8 +1,8 @@
 package com.fiap.user_management.controller;
 
-import com.fiap.user_management.business.dtos.UserRequestDTO;
-import com.fiap.user_management.business.dtos.UserResponseDTO;
-import com.fiap.user_management.business.services.UserService;
+import com.fiap.user_management.application.dtos.UserRequestDTO;
+import com.fiap.user_management.application.dtos.UserResponseDTO;
+import com.fiap.user_management.application.services.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

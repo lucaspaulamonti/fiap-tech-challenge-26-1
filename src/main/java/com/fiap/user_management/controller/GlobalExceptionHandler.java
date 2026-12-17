@@ -1,7 +1,7 @@
 package com.fiap.user_management.controller;
 
-import com.fiap.user_management.business.exceptions.EmailAlreadyExistsException;
-import com.fiap.user_management.business.exceptions.UserNotFoundException;
+import com.fiap.user_management.application.exceptions.EmailAlreadyExistsException;
+import com.fiap.user_management.application.exceptions.UserNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
