@@ -1,0 +1,39 @@
+package com.fiap.user_management.controller;
+
+import com.fiap.user_management.business.dtos.UserRequestDTO;
+import com.fiap.user_management.business.dtos.UserResponseDTO;
+import com.fiap.user_management.business.services.UserService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/user")
+@RequiredArgsConstructor
+public class UserController {
+    private final UserService service;
+
+    @PostMapping
+    public ResponseEntity<UserResponseDTO> saveUser(@RequestBody UserRequestDTO dto){
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.saveUser(dto));
+    }
+
+    @GetMapping("/{email}")
+    public ResponseEntity<UserResponseDTO> findUserByEmail(@PathVariable("email") String email){
+        return ResponseEntity.ok(service.findUserByEmail(email));
+    }
+
+    @GetMapping
+    public ResponseEntity<List<UserResponseDTO>> findAllUsers(){
+        return ResponseEntity.ok(service.findAllUsers());
+    }
+
+    @DeleteMapping
+    public ResponseEntity<Void> deleteUserByEmail(@RequestParam("email") String email){
+        service.deleteUserByEmail(email);
+        return ResponseEntity.noContent().build();
+    }
+}
