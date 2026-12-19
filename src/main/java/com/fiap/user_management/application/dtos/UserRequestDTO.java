@@ -19,4 +19,7 @@ public class UserRequestDTO {
 
     @JsonProperty(required = true)
     private String pass;
+
+    @JsonProperty(required = true)
+    private String userType;
 }
