@@ -10,6 +10,9 @@ import lombok.*;
 @Builder
 public class UserResponseDTO {
     @JsonProperty(required = true)
+    private Long id;
+
+    @JsonProperty(required = true)
     private String name;
 
     @JsonProperty(required = true)

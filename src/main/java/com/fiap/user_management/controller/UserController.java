@@ -31,9 +31,9 @@ public class UserController {
         return ResponseEntity.ok(service.findAllUsers());
     }
 
-    @DeleteMapping
-    public ResponseEntity<Void> deleteUserByEmail(@RequestParam("email") String email){
-        service.deleteUserByEmail(email);
-        return ResponseEntity.noContent().build();
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteUserById(@PathVariable("id") Long id){
+        service.deleteUserById(id);
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 }
