@@ -40,6 +40,13 @@ public class UserService {
         );
     }
 
+    public UserResponseDTO findUserById(Long id){
+        return mapper.forResponseDTO(
+                repository.findById(id)
+                        .orElseThrow(() -> new UserNotFoundException(id))
+        );
+    }
+
     public UserResponseDTO findUserByEmail(String email){
         return mapper.forResponseDTO(
                 repository.findByEmail(email)

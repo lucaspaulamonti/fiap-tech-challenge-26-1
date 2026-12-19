@@ -21,6 +21,11 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.saveUser(dto));
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<UserResponseDTO> findUserById(@PathVariable("id") Long id){
+        return ResponseEntity.ok(service.findUserById(id));
+    }
+
     @GetMapping(params = "email")
     public ResponseEntity<UserResponseDTO> findUserByEmail(@RequestParam("email") String email){
         return ResponseEntity.ok(service.findUserByEmail(email));
