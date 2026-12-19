@@ -21,8 +21,8 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.saveUser(dto));
     }
 
-    @GetMapping("/{email}")
-    public ResponseEntity<UserResponseDTO> findUserByEmail(@PathVariable("email") String email){
+    @GetMapping(params = "email")
+    public ResponseEntity<UserResponseDTO> findUserByEmail(@RequestParam("email") String email){
         return ResponseEntity.ok(service.findUserByEmail(email));
     }
 
