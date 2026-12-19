@@ -5,6 +5,7 @@ import com.fiap.user_management.application.dtos.UserResponseDTO;
 import com.fiap.user_management.application.exceptions.EmailAlreadyExistsException;
 import com.fiap.user_management.application.exceptions.UserNotFoundException;
 import com.fiap.user_management.application.mappers.UserMapper;
+import com.fiap.user_management.infrastructure.entities.UserEntity;
 import com.fiap.user_management.infrastructure.repositories.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -56,9 +57,8 @@ public class UserService {
 
     @Transactional
     public void deleteUserById(Long id){
-        if (!repository.existsById(id)) {
-            throw new UserNotFoundException(id);
-        }
-        repository.deleteById(id);
+        UserEntity user = repository.findById(id)
+                .orElseThrow(() -> new UserNotFoundException(id));
+        repository.delete(user);
     }
 }
