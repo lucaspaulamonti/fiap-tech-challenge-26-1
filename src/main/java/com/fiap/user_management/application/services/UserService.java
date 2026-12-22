@@ -3,15 +3,19 @@ package com.fiap.user_management.application.services;
 import com.fiap.user_management.application.dtos.UserRequestDTO;
 import com.fiap.user_management.application.dtos.UserResponseDTO;
 import com.fiap.user_management.application.exceptions.EmailAlreadyExistsException;
+import com.fiap.user_management.application.exceptions.PasswordRequiredException;
+import com.fiap.user_management.application.exceptions.PasswordTooLongException;
 import com.fiap.user_management.application.exceptions.UserNotFoundException;
 import com.fiap.user_management.application.mappers.UserMapper;
 import com.fiap.user_management.infrastructure.entities.UserEntity;
 import com.fiap.user_management.infrastructure.repositories.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 @Service
@@ -19,14 +23,16 @@ import java.util.List;
 public class UserService {
     private final UserRepository repository;
     private final UserMapper mapper;
+    private final PasswordEncoder encoder;
 
     public UserResponseDTO saveUser(UserRequestDTO dto){
+        validatePassword(dto.getPass());
+
+        UserEntity user = mapper.forUserEntity(dto);
+        user.setPass(encoder.encode(dto.getPass()));
+
         try {
-            return mapper.forResponseDTO(
-                    repository.save(
-                            mapper.forUserEntity(dto)
-                    )
-            );
+            return mapper.forResponseDTO(repository.save(user));
         } catch (DataIntegrityViolationException e) {
             if (repository.existsByEmail(dto.getEmail())) {
                 throw new EmailAlreadyExistsException(dto.getEmail());
@@ -60,5 +66,16 @@ public class UserService {
         UserEntity user = repository.findById(id)
                 .orElseThrow(() -> new UserNotFoundException(id));
         repository.delete(user);
+    }
+
+    private void validatePassword(String pass){
+        final int bcryptMaxBytes = 72;
+
+        if (pass == null || pass.isBlank()) {
+            throw new PasswordRequiredException();
+        }
+        if (pass.getBytes(StandardCharsets.UTF_8).length > bcryptMaxBytes) {
+            throw new PasswordTooLongException(bcryptMaxBytes);
+        }
     }
 }
