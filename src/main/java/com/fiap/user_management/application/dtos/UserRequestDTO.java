@@ -21,7 +21,7 @@ public class UserRequestDTO {
     private String email;
 
     @JsonProperty(required = true)
-    private String pass;
+    private String password;
 
     @JsonProperty(required = true)
     private String userType;

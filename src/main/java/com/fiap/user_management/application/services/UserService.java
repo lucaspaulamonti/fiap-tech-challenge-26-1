@@ -27,10 +27,10 @@ public class UserService {
     private final PasswordEncoder encoder;
 
     public UserResponseDTO saveUser(UserRequestDTO dto){
-        validatePassword(dto.getPass());
+        validatePassword(dto.getPassword());
 
         UserEntity user = mapper.forUserEntity(dto);
-        user.setPass(encoder.encode(dto.getPass()));
+        user.setPassword(encoder.encode(dto.getPassword()));
 
         try {
             return mapper.forResponseDTO(repository.save(user));
@@ -72,13 +72,13 @@ public class UserService {
         repository.delete(user);
     }
 
-    private void validatePassword(String pass){
+    private void validatePassword(String password){
         final int bcryptMaxBytes = 72;
 
-        if (pass == null || pass.isBlank()) {
+        if (password == null || password.isBlank()) {
             throw new PasswordRequiredException();
         }
-        if (pass.getBytes(StandardCharsets.UTF_8).length > bcryptMaxBytes) {
+        if (password.getBytes(StandardCharsets.UTF_8).length > bcryptMaxBytes) {
             throw new PasswordTooLongException(bcryptMaxBytes);
         }
     }
