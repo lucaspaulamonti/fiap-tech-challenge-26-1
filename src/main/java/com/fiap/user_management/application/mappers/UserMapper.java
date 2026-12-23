@@ -14,6 +14,8 @@ import java.util.List;
 @Mapper(componentModel = "spring")
 public interface UserMapper {
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "updatedAt", ignore = true)
     UserEntity forUserEntity(UserRequestDTO dto);
 
     UserResponseDTO forResponseDTO(UserEntity entity);
