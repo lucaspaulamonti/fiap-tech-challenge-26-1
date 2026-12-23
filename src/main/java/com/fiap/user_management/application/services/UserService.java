@@ -6,6 +6,7 @@ import com.fiap.user_management.application.exceptions.EmailAlreadyExistsExcepti
 import com.fiap.user_management.application.exceptions.PasswordRequiredException;
 import com.fiap.user_management.application.exceptions.PasswordTooLongException;
 import com.fiap.user_management.application.exceptions.UserNotFoundException;
+import com.fiap.user_management.application.exceptions.UsernameAlreadyExistsException;
 import com.fiap.user_management.application.mappers.UserMapper;
 import com.fiap.user_management.infrastructure.entities.UserEntity;
 import com.fiap.user_management.infrastructure.repositories.UserRepository;
@@ -36,6 +37,9 @@ public class UserService {
         } catch (DataIntegrityViolationException e) {
             if (repository.existsByEmail(dto.getEmail())) {
                 throw new EmailAlreadyExistsException(dto.getEmail());
+            }
+            if (repository.existsByUsername(dto.getUsername())) {
+                throw new UsernameAlreadyExistsException(dto.getUsername());
             }
             throw e;
         }

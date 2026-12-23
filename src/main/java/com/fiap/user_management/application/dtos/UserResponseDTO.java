@@ -17,6 +17,9 @@ public class UserResponseDTO {
     private String name;
 
     @JsonProperty(required = true)
+    private String username;
+
+    @JsonProperty(required = true)
     private String email;
 
     @JsonProperty(required = true)
