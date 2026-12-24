@@ -1,10 +1,10 @@
-package com.fiap.user_management.application.mappers;
+package com.fiap.usermanagement.mapper;
 
-import com.fiap.user_management.application.dtos.UserRequestDTO;
-import com.fiap.user_management.application.dtos.UserResponseDTO;
-import com.fiap.user_management.application.exceptions.InvalidUserTypeException;
-import com.fiap.user_management.domain.UserType;
-import com.fiap.user_management.infrastructure.entities.UserEntity;
+import com.fiap.usermanagement.dto.UserRequestDTO;
+import com.fiap.usermanagement.dto.UserResponseDTO;
+import com.fiap.usermanagement.exception.InvalidUserTypeException;
+import com.fiap.usermanagement.entity.UserType;
+import com.fiap.usermanagement.entity.UserEntity;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 

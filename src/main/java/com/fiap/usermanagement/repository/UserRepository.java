@@ -1,6 +1,6 @@
-package com.fiap.user_management.infrastructure.repositories;
+package com.fiap.usermanagement.repository;
 
-import com.fiap.user_management.infrastructure.entities.UserEntity;
+import com.fiap.usermanagement.entity.UserEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

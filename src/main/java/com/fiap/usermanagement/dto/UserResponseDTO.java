@@ -1,6 +1,6 @@
-package com.fiap.user_management.application.dtos;
+package com.fiap.usermanagement.dto;
 
-import com.fiap.user_management.domain.UserType;
+import com.fiap.usermanagement.entity.UserType;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.*;
 

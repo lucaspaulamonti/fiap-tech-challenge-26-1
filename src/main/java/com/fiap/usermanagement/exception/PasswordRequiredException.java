@@ -1,4 +1,4 @@
-package com.fiap.user_management.application.exceptions;
+package com.fiap.usermanagement.exception;
 
 public class PasswordRequiredException extends RuntimeException {
     public PasswordRequiredException() {

@@ -1,4 +1,4 @@
-package com.fiap.user_management.application.dtos;
+package com.fiap.usermanagement.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;

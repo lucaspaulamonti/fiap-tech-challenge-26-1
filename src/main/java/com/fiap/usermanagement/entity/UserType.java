@@ -1,4 +1,4 @@
-package com.fiap.user_management.domain;
+package com.fiap.usermanagement.entity;
 
 public enum UserType {
     RESTAURANT_OWNER,

@@ -1,4 +1,4 @@
-package com.fiap.user_management.application.exceptions;
+package com.fiap.usermanagement.exception;
 
 public class InvalidUserTypeException extends RuntimeException {
     public InvalidUserTypeException(String userType) {

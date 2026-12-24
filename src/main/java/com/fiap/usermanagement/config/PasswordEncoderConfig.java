@@ -1,4 +1,4 @@
-package com.fiap.user_management.infrastructure.configs;
+package com.fiap.usermanagement.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

@@ -1,15 +1,15 @@
-package com.fiap.user_management.application.services;
+package com.fiap.usermanagement.service;
 
-import com.fiap.user_management.application.dtos.UserRequestDTO;
-import com.fiap.user_management.application.dtos.UserResponseDTO;
-import com.fiap.user_management.application.exceptions.EmailAlreadyExistsException;
-import com.fiap.user_management.application.exceptions.PasswordRequiredException;
-import com.fiap.user_management.application.exceptions.PasswordTooLongException;
-import com.fiap.user_management.application.exceptions.UserNotFoundException;
-import com.fiap.user_management.application.exceptions.UsernameAlreadyExistsException;
-import com.fiap.user_management.application.mappers.UserMapper;
-import com.fiap.user_management.infrastructure.entities.UserEntity;
-import com.fiap.user_management.infrastructure.repositories.UserRepository;
+import com.fiap.usermanagement.dto.UserRequestDTO;
+import com.fiap.usermanagement.dto.UserResponseDTO;
+import com.fiap.usermanagement.exception.EmailAlreadyExistsException;
+import com.fiap.usermanagement.exception.PasswordRequiredException;
+import com.fiap.usermanagement.exception.PasswordTooLongException;
+import com.fiap.usermanagement.exception.UserNotFoundException;
+import com.fiap.usermanagement.exception.UsernameAlreadyExistsException;
+import com.fiap.usermanagement.mapper.UserMapper;
+import com.fiap.usermanagement.entity.UserEntity;
+import com.fiap.usermanagement.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;

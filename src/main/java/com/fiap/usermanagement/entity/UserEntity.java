@@ -1,6 +1,5 @@
-package com.fiap.user_management.infrastructure.entities;
+package com.fiap.usermanagement.entity;
 
-import com.fiap.user_management.domain.UserType;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

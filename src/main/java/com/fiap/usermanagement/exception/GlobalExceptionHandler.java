@@ -1,11 +1,5 @@
-package com.fiap.user_management.controller;
+package com.fiap.usermanagement.exception;
 
-import com.fiap.user_management.application.exceptions.EmailAlreadyExistsException;
-import com.fiap.user_management.application.exceptions.InvalidUserTypeException;
-import com.fiap.user_management.application.exceptions.PasswordRequiredException;
-import com.fiap.user_management.application.exceptions.PasswordTooLongException;
-import com.fiap.user_management.application.exceptions.UserNotFoundException;
-import com.fiap.user_management.application.exceptions.UsernameAlreadyExistsException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;

@@ -1,4 +1,4 @@
-package com.fiap.user_management;
+package com.fiap.usermanagement;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
