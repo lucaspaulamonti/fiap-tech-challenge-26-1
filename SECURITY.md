@@ -1,6 +1,6 @@
 # Security Policy
 
-This project is currently under active development as part of the FIAP Postgraduate Program in Java Architecture and Development.
+This project is currently under active development.
 
 ## Supported Versions
 

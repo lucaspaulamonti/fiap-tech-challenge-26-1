@@ -48,13 +48,13 @@ Depending on the severity and frequency of the violation, appropriate actions ma
 
 1. **Correction:** A private conversation explaining the inappropriate behavior and expected improvements.
 2. **Warning:** A formal warning regarding continued violations.
-3. **Further Action:** Additional measures, including escalation to the appropriate academic or project supervisor when necessary.
+3. **Further Action:** Additional measures, including temporary or permanent removal from the project when necessary.
 
 All reports will be handled with discretion and reviewed objectively.
 
 ## 5. Reporting
 
-Instances of unacceptable behavior should be reported privately to the project maintainers or, when appropriate, to the academic supervisor responsible for the project.
+Instances of unacceptable behavior should be reported privately to the project maintainers.
 
 Reports should include relevant details to help assess the situation. Retaliation against anyone reporting a concern in good faith will not be tolerated.
 
@@ -63,7 +63,7 @@ Reports should include relevant details to help assess the situation. Retaliatio
 This Code of Conduct applies to all project-related activities and interactions, including:
 
 - GitHub repositories, issues, pull requests, and code reviews.
-- Team meetings and academic activities.
+- Team meetings and project activities.
 - Project-related communication channels.
 - Any other situation in which contributors officially represent the project.
 

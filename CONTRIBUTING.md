@@ -1,6 +1,6 @@
 # Contributing Guide
 
-This guide defines how the team collaborates on this repository. The commit history **is part of the Tech Challenge evaluation**, including commit frequency, atomic commits, clear commit messages, and individual contributions. Following these guidelines is therefore also part of the grading criteria.
+This guide defines how the team collaborates on this repository. A clean commit history, with atomic commits and clear messages, makes changes easier to review, trace, and revert.
 
 ## 1. Initial Setup (Once Per Machine)
 
@@ -14,15 +14,16 @@ git config --global pull.rebase true # avoids unnecessary merge commits when pul
 
 Verify your configuration by running `git config user.name` and `git config user.email` from within the repository.
 
-> Do not commit using the group's shared account. Commits made under that account cannot be attributed to any individual team member.
+> Do not commit using a shared account. Commits made under that account cannot be attributed to any individual team member.
 
 ## 2. Branches
 
 | Branch | Purpose |
 |---|---|
 | `main` | Stable branch. Must always compile and pass all tests. |
-| `feature/<short-description>` | New functionality. Example: `feature/user-registration`. |
+| `feat/<short-description>` | New functionality. Example: `feat/address`. |
 | `fix/<short-description>` | Bug fixes. Example: `fix/address-mapping`. |
+| `refactor/<short-description>` | Code changes that do not alter behavior. Example: `refactor/users`. |
 | `docs/<short-description>` | Documentation changes only. Example: `docs/docker-readme`. |
 | `chore/<short-description>` | Build, dependencies, and configuration changes. Example: `chore/docker-compose`. |
 | `test/<short-description>` | Test-related changes only. Example: `test/user-service`. |
@@ -82,7 +83,7 @@ If your commit message requires the word "and" to describe the changes (e.g., "a
 
 ## 5. Files That Must Never Be Committed
 
-- `target/`, `.idea/`, `*.iml`, `.DS_Store`
+- `build/`, `.gradle/`, `.idea/`, `*.iml`, `.DS_Store`
 - `.env` (only `.env.example` should be committed, without real credentials)
 - Passwords, tokens, or secret keys
 
