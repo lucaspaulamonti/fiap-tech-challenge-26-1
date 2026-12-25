@@ -1,5 +1,6 @@
 package io.github.lucaspaulamonti.restaurantmanagement.controller;
 
+import io.github.lucaspaulamonti.restaurantmanagement.dto.ChangePasswordRequestDTO;
 import io.github.lucaspaulamonti.restaurantmanagement.dto.UserRequestDTO;
 import io.github.lucaspaulamonti.restaurantmanagement.dto.UserResponseDTO;
 import io.github.lucaspaulamonti.restaurantmanagement.service.UserService;
@@ -34,6 +35,12 @@ public class UserController {
     @GetMapping
     public ResponseEntity<List<UserResponseDTO>> findAllUsers(){
         return ResponseEntity.ok(service.findAllUsers());
+    }
+
+    @PatchMapping("/{id}/password")
+    public ResponseEntity<Void> changePassword(@PathVariable("id") Long id, @RequestBody ChangePasswordRequestDTO dto){
+        service.changePassword(id, dto);
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 
     @DeleteMapping("/{id}")

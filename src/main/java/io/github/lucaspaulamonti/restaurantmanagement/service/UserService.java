@@ -1,8 +1,10 @@
 package io.github.lucaspaulamonti.restaurantmanagement.service;
 
+import io.github.lucaspaulamonti.restaurantmanagement.dto.ChangePasswordRequestDTO;
 import io.github.lucaspaulamonti.restaurantmanagement.dto.UserRequestDTO;
 import io.github.lucaspaulamonti.restaurantmanagement.dto.UserResponseDTO;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.EmailAlreadyExistsException;
+import io.github.lucaspaulamonti.restaurantmanagement.exception.InvalidCurrentPasswordException;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.PasswordRequiredException;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.PasswordTooLongException;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.UserNotFoundException;
@@ -27,7 +29,7 @@ public class UserService {
     private final PasswordEncoder encoder;
 
     public UserResponseDTO saveUser(UserRequestDTO dto){
-        validatePassword(dto.getPassword());
+        validateNewPassword(dto.getPassword());
 
         UserEntity user = mapper.forUserEntity(dto);
         user.setPassword(encoder.encode(dto.getPassword()));
@@ -72,14 +74,31 @@ public class UserService {
         repository.delete(user);
     }
 
-    private void validatePassword(String password){
+    private void validateCurrentPassword(String currentPassword, String encodedPassword){
+        if (currentPassword == null || !encoder.matches(currentPassword, encodedPassword)) {
+            throw new InvalidCurrentPasswordException();
+        }
+    }
+
+    private void validateNewPassword(String newPassword){
         final int bcryptMaxBytes = 72;
 
-        if (password == null || password.isBlank()) {
+        if (newPassword == null || newPassword.isBlank()) {
             throw new PasswordRequiredException();
         }
-        if (password.getBytes(StandardCharsets.UTF_8).length > bcryptMaxBytes) {
+        if (newPassword.getBytes(StandardCharsets.UTF_8).length > bcryptMaxBytes) {
             throw new PasswordTooLongException(bcryptMaxBytes);
         }
+    }
+
+    @Transactional
+    public void changePassword(Long id, ChangePasswordRequestDTO dto){
+        UserEntity user = repository.findById(id)
+                .orElseThrow(() -> new UserNotFoundException(id));
+
+        validateCurrentPassword(dto.getCurrentPassword(), user.getPassword());
+        validateNewPassword(dto.getNewPassword());
+
+        user.setPassword(encoder.encode(dto.getNewPassword()));
     }
 }
