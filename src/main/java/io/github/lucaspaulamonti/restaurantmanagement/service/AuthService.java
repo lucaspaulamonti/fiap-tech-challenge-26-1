@@ -1,7 +1,7 @@
 package io.github.lucaspaulamonti.restaurantmanagement.service;
 
 import io.github.lucaspaulamonti.restaurantmanagement.dto.LoginRequestDTO;
-import io.github.lucaspaulamonti.restaurantmanagement.dto.UserResponseDTO;
+import io.github.lucaspaulamonti.restaurantmanagement.dto.LoginResponseDTO;
 import io.github.lucaspaulamonti.restaurantmanagement.entity.UserEntity;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.InvalidCredentialsException;
 import io.github.lucaspaulamonti.restaurantmanagement.mapper.UserMapper;
@@ -17,7 +17,7 @@ public class AuthService {
     private final UserMapper mapper;
     private final PasswordEncoder encoder;
 
-    public UserResponseDTO login(LoginRequestDTO dto){
+    public LoginResponseDTO login(LoginRequestDTO dto){
         if (dto.getUsername() == null || dto.getPassword() == null) {
             throw new InvalidCredentialsException();
         }
@@ -26,6 +26,8 @@ public class AuthService {
                 .filter(found -> encoder.matches(dto.getPassword(), found.getPassword()))
                 .orElseThrow(InvalidCredentialsException::new);
 
-        return mapper.forResponseDTO(user);
+        return LoginResponseDTO.builder()
+                .user(mapper.forResponseDTO(user))
+                .build();
     }
 }
