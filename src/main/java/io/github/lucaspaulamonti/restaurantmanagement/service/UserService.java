@@ -1,8 +1,11 @@
 package io.github.lucaspaulamonti.restaurantmanagement.service;
 
+import io.github.lucaspaulamonti.restaurantmanagement.dto.AddressRequestDTO;
 import io.github.lucaspaulamonti.restaurantmanagement.dto.ChangePasswordRequestDTO;
 import io.github.lucaspaulamonti.restaurantmanagement.dto.UserRequestDTO;
 import io.github.lucaspaulamonti.restaurantmanagement.dto.UserResponseDTO;
+import io.github.lucaspaulamonti.restaurantmanagement.exception.AddressFieldRequiredException;
+import io.github.lucaspaulamonti.restaurantmanagement.exception.AddressRequiredException;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.EmailAlreadyExistsException;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.InvalidCurrentPasswordException;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.PasswordRequiredException;
@@ -30,6 +33,7 @@ public class UserService {
 
     public UserResponseDTO saveUser(UserRequestDTO dto){
         validateNewPassword(dto.getPassword());
+        validateAddress(dto.getAddress());
 
         UserEntity user = mapper.forUserEntity(dto);
         user.setPassword(encoder.encode(dto.getPassword()));
@@ -89,6 +93,21 @@ public class UserService {
         }
         if (newPassword.getBytes(StandardCharsets.UTF_8).length > bcryptMaxBytes) {
             throw new PasswordTooLongException(bcryptMaxBytes);
+        }
+    }
+
+    private void validateAddress(AddressRequestDTO address){
+        if (address == null) {
+            throw new AddressRequiredException();
+        }
+        validateAddressField("street", address.getStreet());
+        validateAddressField("number", address.getNumber());
+        validateAddressField("country", address.getCountry());
+    }
+
+    private void validateAddressField(String field, String value){
+        if (value == null || value.isBlank()) {
+            throw new AddressFieldRequiredException(field);
         }
     }
 

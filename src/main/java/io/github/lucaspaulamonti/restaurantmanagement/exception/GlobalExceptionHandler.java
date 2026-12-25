@@ -33,6 +33,16 @@ public class GlobalExceptionHandler {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
     }
 
+    @ExceptionHandler(AddressRequiredException.class)
+    public ProblemDetail handleAddressRequired(AddressRequiredException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
+    }
+
+    @ExceptionHandler(AddressFieldRequiredException.class)
+    public ProblemDetail handleAddressFieldRequired(AddressFieldRequiredException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
+    }
+
     @ExceptionHandler(InvalidUserTypeException.class)
     public ProblemDetail handleInvalidUserType(InvalidUserTypeException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
