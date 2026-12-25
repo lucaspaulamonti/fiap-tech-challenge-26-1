@@ -16,6 +16,9 @@ public class UserResponseDTO {
     private Long id;
 
     @JsonProperty(required = true)
+    private UserType userType;
+
+    @JsonProperty(required = true)
     private String name;
 
     @JsonProperty(required = true)
@@ -25,7 +28,7 @@ public class UserResponseDTO {
     private String email;
 
     @JsonProperty(required = true)
-    private UserType userType;
+    private AddressResponseDTO address;
 
     @JsonProperty(required = true)
     private Instant createdAt;

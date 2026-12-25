@@ -12,6 +12,9 @@ import lombok.Setter;
 @NoArgsConstructor
 public class UserRequestDTO {
     @JsonProperty(required = true)
+    private String userType;
+
+    @JsonProperty(required = true)
     private String name;
 
     @JsonProperty(required = true)
@@ -24,5 +27,5 @@ public class UserRequestDTO {
     private String password;
 
     @JsonProperty(required = true)
-    private String userType;
+    private AddressRequestDTO address;
 }

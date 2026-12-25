@@ -33,6 +33,7 @@ public class UserService {
 
         UserEntity user = mapper.forUserEntity(dto);
         user.setPassword(encoder.encode(dto.getPassword()));
+        user.getAddress().setUser(user);
 
         try {
             return mapper.forResponseDTO(repository.save(user));
