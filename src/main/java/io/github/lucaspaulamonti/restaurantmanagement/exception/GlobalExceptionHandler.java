@@ -1,5 +1,6 @@
 package io.github.lucaspaulamonti.restaurantmanagement.exception;
 
+import io.github.lucaspaulamonti.restaurantmanagement.dto.FieldErrorResponseDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -13,8 +14,8 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ProblemDetail handleValidation(MethodArgumentNotValidException e) {
-        List<String> errors = e.getFieldErrors().stream()
-                .map(error -> error.getField() + " " + error.getDefaultMessage())
+        List<FieldErrorResponseDTO> errors = e.getFieldErrors().stream()
+                .map(error -> new FieldErrorResponseDTO(error.getField(), error.getDefaultMessage()))
                 .toList();
 
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Invalid request");
