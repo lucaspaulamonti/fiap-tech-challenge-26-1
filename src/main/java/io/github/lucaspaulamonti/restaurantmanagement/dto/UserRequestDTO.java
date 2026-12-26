@@ -1,6 +1,7 @@
 package io.github.lucaspaulamonti.restaurantmanagement.dto;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -26,6 +27,7 @@ public class UserRequestDTO {
     private String username;
 
     @NotBlank(message = "is required")
+    @Email(message = "must be a valid email")
     @Size(max = 255, message = "must be at most 255 characters")
     private String email;
 
