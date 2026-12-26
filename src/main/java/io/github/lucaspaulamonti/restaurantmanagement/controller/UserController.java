@@ -4,6 +4,7 @@ import io.github.lucaspaulamonti.restaurantmanagement.dto.ChangePasswordRequestD
 import io.github.lucaspaulamonti.restaurantmanagement.dto.UserRequestDTO;
 import io.github.lucaspaulamonti.restaurantmanagement.dto.UserResponseDTO;
 import io.github.lucaspaulamonti.restaurantmanagement.service.UserService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,7 +19,7 @@ public class UserController {
     private final UserService service;
 
     @PostMapping
-    public ResponseEntity<UserResponseDTO> saveUser(@RequestBody UserRequestDTO dto){
+    public ResponseEntity<UserResponseDTO> saveUser(@Valid @RequestBody UserRequestDTO dto){
         return ResponseEntity.status(HttpStatus.CREATED).body(service.saveUser(dto));
     }
 
